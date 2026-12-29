@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Dashboard · OpenLibrary Manager{% endblock %}
+{% block content %}
+<div class="pagehead"><div><p class="eyebrow">OVERVIEW</p><h1>Library dashboard</h1><p class="muted">A simple place to manage your collection and circulation.</p></div><a class="button" href="{{ url_for('issue') }}">＋ Issue a book</a></div>
+<section class="stats">
+<div class="stat"><span>Total titles</span><strong>{{ stats.books }}</strong></div><div class="stat"><span>Members</span><strong>{{ stats.members }}</strong></div><div class="stat"><span>Books on loan</span><strong>{{ stats.active }}</strong></div><div class="stat"><span>Available copies</span><strong>{{ stats.available }}</strong></div>
+</section>
+<section class="panel"><div class="panelhead"><div><h2>Currently issued</h2><p class="muted">Books that have not yet been returned.</p></div></div>
+{% if loans %}<div class="tablewrap"><table><thead><tr><th>Book</th><th>Member</th><th>Issued</th><th></th></tr></thead><tbody>{% for loan in loans %}<tr><td>{{ loan.title }}</td><td>{{ loan.name }}</td><td>{{ loan.issued_on }}</td><td><form method="post" action="{{ url_for('return_book', loan_id=loan.id) }}"><button class="smallbutton" type="submit">Mark returned</button></form></td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty">No active loans yet. Add books and members, then issue your first book.</div>{% endif %}
+</section>
+{% endblock %}
